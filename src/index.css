@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@plugin "daisyui";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroRevealDelayed {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.hero-enter {
+  animation: heroReveal 0.9s ease both;
+}
+
+.hero-enter-delayed {
+  animation: heroRevealDelayed 1s ease 0.2s both;
+}
+
+.hero-enter-delayed-2 {
+  animation: heroRevealDelayed 1s ease 0.4s both;
+}
+
+.hero-panel {
+  animation: panelReveal 1s ease both;
+}
+
+.hero-progress {
+  animation: heroProgress 6.5s linear forwards;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-delayed,
+  .hero-enter-delayed-2,
+  .hero-panel,
+  .hero-progress {
+    animation: none;
+  }
+}
+

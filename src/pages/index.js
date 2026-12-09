@@ -1,0 +1,16 @@
+export { default as HomeLayout } from "./HomeLayout";
+export { default as Landing } from "./Landing";
+export { default as About } from "./About";
+export { default as Services } from "./Services";
+export { default as SingleService } from "./SingleService";
+export { default as Projects } from "./Projects";
+export { default as SingleProjects } from "./SingleProjects";
+export { default as Team } from "./Team";
+export { default as Contact } from "./Contact";
+export { default as Careers } from "./Careers";
+export { default as FAQ } from "./FAQ";
+export { default as Blog } from "./Blog";
+export { default as SingleBlog } from "./SingleBlog";
+export { default as PrivacyPolicy } from "./PrivacyPolicy";
+export { default as Terms } from "./Terms";
+export { default as Error } from "./Error";

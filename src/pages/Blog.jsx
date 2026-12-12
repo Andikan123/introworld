@@ -1,340 +1,413 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import {
   FiArrowUpRight,
   FiArrowRight,
-  FiClock,
-  FiSearch,
+  FiMail,
+  FiPhone,
+  FiMapPin,
+  FiLinkedin,
+  FiInstagram,
+  FiFacebook,
+  FiYoutube,
+  FiGlobe,
 } from "react-icons/fi";
 
-const articles = [
+const contactItems = [
   {
-    id: "future-of-digital-business",
-    category: "Digital Strategy",
-    title: "The Future of Digital Business: What Companies Need to Know",
-    excerpt:
-      "Technology is changing how businesses connect, compete and grow. Here are the shifts worth paying attention to.",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=85&w=1400",
-    date: "December 08, 2026",
-    readTime: "6 min read",
-    author: "IntroWorld Editorial",
-    featured: true,
+    icon: FiMail,
+    label: "GENERAL ENQUIRIES",
+    value: "hello@introglobal.com",
+    href: "mailto:hello@introglobal.com",
   },
   {
-    id: "website-that-converts",
-    category: "Web Development",
-    title: "A Beautiful Website Is Not Enough. It Must Work.",
-    excerpt:
-      "Why great website design needs to go beyond appearance and create a meaningful user experience.",
-    image:
-      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=85&w=1000",
-    date: "December 02, 2026",
-    readTime: "5 min read",
-    author: "IntroWorld Editorial",
+    icon: FiPhone,
+    label: "PHONE",
+    value: "+234 XXX XXX XXXX",
+    href: "tel:+234XXXXXXXXXX",
   },
   {
-    id: "building-a-brand",
-    category: "Branding",
-    title: "Building a Brand People Remember",
-    excerpt:
-      "A strong brand is more than a logo. It is the feeling and experience people associate with your business.",
-    image:
-      "https://images.unsplash.com/photo-1634942536790-2533b5f6b6b2?q=85&w=1000",
-    date: "November 25, 2026",
-    readTime: "4 min read",
-    author: "IntroWorld Editorial",
-  },
-  {
-    id: "digital-marketing-growth",
-    category: "Marketing",
-    title: "Growing Your Business Through Smarter Digital Marketing",
-    excerpt:
-      "A practical look at how businesses can build visibility and meaningful relationships online.",
-    image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?q=85&w=1000",
-    date: "November 18, 2026",
-    readTime: "7 min read",
-    author: "IntroWorld Editorial",
-  },
-  {
-    id: "technology-and-innovation",
-    category: "Technology",
-    title: "Technology Should Solve Problems, Not Create Them",
-    excerpt:
-      "Choosing the right digital tools starts with understanding the problem your business is trying to solve.",
-    image:
-      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=85&w=1000",
-    date: "November 10, 2026",
-    readTime: "5 min read",
-    author: "IntroWorld Editorial",
-  },
-  {
-    id: "user-experience-matters",
-    category: "Web Development",
-    title: "Why User Experience Matters More Than Ever",
-    excerpt:
-      "The little details that make a digital product easier, clearer and more enjoyable to use.",
-    image:
-      "https://images.unsplash.com/photo-1559028012-481c04fa702d?q=85&w=1000",
-    date: "November 03, 2026",
-    readTime: "4 min read",
-    author: "IntroWorld Editorial",
+    icon: FiMapPin,
+    label: "LOCATION",
+    value: "Nigeria",
+    href: null,
   },
 ];
 
-const categories = [
-  "All",
-  "Digital Strategy",
-  "Web Development",
-  "Branding",
-  "Marketing",
-  "Technology",
+const socials = [
+  { name: "LinkedIn", icon: FiLinkedin, href: "https://linkedin.com/" },
+  { name: "Instagram", icon: FiInstagram, href: "https://instagram.com/" },
+  { name: "Facebook", icon: FiFacebook, href: "https://facebook.com/" },
+  { name: "YouTube", icon: FiYoutube, href: "https://youtube.com/" },
+];
+
+const services = [
+  "Website Development",
+  "Social Media Management",
+  "Digital Marketing & Advertising",
+  "Branding & Graphic Design",
+  "Content Creation & Production",
+  "Digital Business Solutions",
+  "Multiple Services",
+  "Other Enquiry",
 ];
 
 const Blog = () => {
-  const [activeCategory, setActiveCategory] = useState("All");
-  const [search, setSearch] = useState("");
-
-  const featuredArticle = articles.find((article) => article.featured);
-
-  const filteredArticles = articles.filter((article) => {
-    const matchesCategory =
-      activeCategory === "All" || article.category === activeCategory;
-
-    const matchesSearch =
-      article.title.toLowerCase().includes(search.toLowerCase()) ||
-      article.excerpt.toLowerCase().includes(search.toLowerCase());
-
-    return !article.featured && matchesCategory && matchesSearch;
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    company: "",
+    service: "",
+    budget: "",
+    message: "",
   });
 
+  const [status, setStatus] = useState("");
+
+  const handleChange = (e) => {
+    setForm((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const subject = encodeURIComponent(`INTROGLOBAL Enquiry - ${form.service}`);
+
+    const body = encodeURIComponent(`
+Name: ${form.name}
+Email: ${form.email}
+Company: ${form.company}
+Service: ${form.service}
+Budget: ${form.budget}
+
+Project details:
+${form.message}
+    `);
+
+    window.location.href = `mailto:hello@introglobal.com?subject=${subject}&body=${body}`;
+
+    setStatus("Your email application has been requested.");
+  };
+
+  const inputStyle =
+    "w-full bg-transparent border-b border-[#D9DEE5] py-4 text-sm text-[#101E30] outline-none transition-colors focus:border-[#B18D52] placeholder:text-gray-400";
+
   return (
-    <div className="bg-[#F7F6F2] text-[#14243A] min-h-screen">
-      {/* HERO */}
-      <section className="px-6 md:px-12 lg:px-20 pt-36 pb-20">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-3 mb-10">
-            <span className="w-10 h-px bg-[#C5A46D]" />
-            <span className="text-xs uppercase tracking-[0.3em] text-[#A88755]">
-              The IntroWorld Journal
-            </span>
+    <main className="bg-white text-[#101E30]">
+      {/* TOP INTRODUCTION */}
+      <section className="bg-[#07182B] text-white">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
+          <div className="pt-8 pb-5 border-b border-white/15 flex justify-between items-center">
+            <p className="text-xs tracking-[0.2em] uppercase text-[#C5A46D]">
+              INTROGLOBAL / Contact
+            </p>
+
+            <p className="hidden md:block text-xs text-white/50 tracking-wider">
+              DIGITAL TECHNOLOGIES & MEDIA
+            </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-10 items-end">
-            <div className="lg:col-span-8">
-              <h1 className="font-serif text-6xl md:text-8xl lg:text-[105px] leading-[0.95]">
-                Ideas worth
+          <div className="grid lg:grid-cols-[1fr_auto] items-end gap-10 py-20 lg:py-28">
+            <div className="max-w-4xl">
+              <p className="text-[#C5A46D] text-xs font-semibold tracking-[0.25em] uppercase mb-7">
+                Let's start a conversation
+              </p>
+
+              <h1 className="text-5xl sm:text-6xl lg:text-[88px] leading-[1.02] font-semibold tracking-[-0.055em]">
+                Ideas begin
                 <br />
-                <span className="italic text-[#B99A69]">exploring.</span>
+                with a <span className="text-[#C5A46D]">conversation.</span>
               </h1>
             </div>
 
-            <div className="lg:col-span-4 pb-3">
-              <p className="text-gray-500 leading-relaxed max-w-sm">
-                Perspectives on technology, creativity and business. Insights to
-                help you think differently and move forward.
+            <div className="max-w-xs lg:pb-2">
+              <p className="text-white/65 text-sm md:text-base leading-7">
+                Connect with INTROGLOBAL to discuss your business objectives,
+                digital requirements and opportunities for growth.
               </p>
             </div>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 border-t border-white/15">
+            {[
+              "Business Enquiries",
+              "Project Consultation",
+              "Partnerships",
+              "General Information",
+            ].map((item, index) => (
+              <div
+                key={item}
+                className={`py-5 text-xs md:text-sm text-white/65 ${
+                  index !== 3 ? "md:border-r border-white/15" : ""
+                }`}
+              >
+                <span className="text-[#C5A46D] mr-3">0{index + 1}</span>
+                {item}
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FEATURED ARTICLE */}
-      {featuredArticle && (
-        <section className="px-6 md:px-12 lg:px-20 pb-24">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex justify-between items-center border-t border-[#14243A]/15 pt-5 mb-8">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#A88755]">
-                Editor's Pick
-              </span>
-              <span className="text-xs text-gray-400">Featured Article</span>
-            </div>
+      {/* MAIN CONTACT AREA */}
+      <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28">
+        <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-16 lg:gap-28">
+          {/* LEFT INFORMATION PANEL */}
+          <div>
+            <p className="text-[#A88750] text-xs tracking-[0.22em] font-bold uppercase mb-5">
+              Connect with us
+            </p>
 
-            <Link
-              to={`/blog/${featuredArticle.id}`}
-              className="group grid lg:grid-cols-12 bg-[#EAE8E1] overflow-hidden"
-            >
-              <div className="lg:col-span-7 overflow-hidden min-h-[300px] md:min-h-[500px]">
-                <img
-                  src={featuredArticle.image}
-                  alt={featuredArticle.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
-                />
-              </div>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-tight leading-tight max-w-sm">
+              We're ready to understand your vision.
+            </h2>
 
-              <div className="lg:col-span-5 p-8 md:p-12 lg:p-14 flex flex-col justify-between">
-                <div>
-                  <span className="text-xs uppercase tracking-[0.2em] text-[#A88755]">
-                    {featuredArticle.category}
-                  </span>
+            <p className="text-gray-500 text-sm leading-7 mt-6 max-w-md">
+              Every successful project starts with understanding the challenge.
+              Share your objectives with us and let's explore how INTROGLOBAL
+              can help.
+            </p>
 
-                  <h2 className="font-serif text-4xl md:text-5xl leading-tight mt-6 group-hover:text-[#A88755] transition">
-                    {featuredArticle.title}
-                  </h2>
+            <div className="mt-14 border-t border-gray-200">
+              {contactItems.map((item) => {
+                const Icon = item.icon;
 
-                  <p className="text-gray-500 leading-relaxed mt-6">
-                    {featuredArticle.excerpt}
-                  </p>
-                </div>
+                return (
+                  <div
+                    key={item.label}
+                    className="py-7 border-b border-gray-200 flex items-start gap-5"
+                  >
+                    <div className="text-[#A88750] mt-1">
+                      <Icon size={20} strokeWidth={1.6} />
+                    </div>
 
-                <div className="flex justify-between items-center mt-12 border-t border-[#14243A]/15 pt-6">
-                  <div className="text-xs text-gray-500">
-                    {featuredArticle.date}
-                    <span className="mx-2">·</span>
-                    {featuredArticle.readTime}
+                    <div>
+                      <p className="text-[10px] tracking-[0.18em] font-bold text-gray-400 mb-3">
+                        {item.label}
+                      </p>
+
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          className="text-sm md:text-base font-medium hover:text-[#A88750] transition-colors"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="text-sm md:text-base font-medium">
+                          {item.value}
+                        </p>
+                      )}
+                    </div>
                   </div>
+                );
+              })}
+            </div>
 
-                  <span className="w-12 h-12 rounded-full bg-[#14243A] text-white flex items-center justify-center group-hover:bg-[#C5A46D] transition">
-                    <FiArrowUpRight size={20} />
-                  </span>
-                </div>
+            <div className="mt-12">
+              <p className="text-[10px] tracking-[0.2em] font-bold text-gray-400 mb-5">
+                FOLLOW OUR UPDATES
+              </p>
+
+              <div className="flex items-center gap-6">
+                {socials.map((social) => {
+                  const Icon = social.icon;
+
+                  return (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={social.name}
+                      className="text-[#101E30] hover:text-[#B18D52] transition-colors"
+                    >
+                      <Icon size={19} />
+                    </a>
+                  );
+                })}
               </div>
-            </Link>
+            </div>
           </div>
-        </section>
-      )}
 
-      {/* ARTICLES */}
-      <section className="px-6 md:px-12 lg:px-20 pb-28">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-[#14243A]/15 pt-8 mb-12">
-            <div>
-              <span className="text-xs uppercase tracking-[0.25em] text-[#A88755]">
-                Latest Thinking
+          {/* RIGHT ENQUIRY AREA */}
+          <div>
+            <div className="flex items-center justify-between border-b border-gray-200 pb-6">
+              <div>
+                <p className="text-[#A88750] text-xs font-bold tracking-[0.2em] uppercase mb-3">
+                  Project enquiry
+                </p>
+
+                <h2 className="text-2xl md:text-3xl font-semibold tracking-tight">
+                  Tell us what you have in mind.
+                </h2>
+              </div>
+
+              <span className="hidden sm:block text-xs text-gray-400">
+                01 / 01
               </span>
-              <h2 className="font-serif text-4xl md:text-5xl mt-4">
-                From the journal.
-              </h2>
             </div>
 
-            <div className="relative w-full lg:w-72">
-              <FiSearch className="absolute left-0 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full bg-transparent border-b border-[#14243A]/20 pl-8 pr-3 py-3 outline-none focus:border-[#C5A46D] text-sm"
-              />
-            </div>
-          </div>
-
-          {/* CATEGORY FILTERS */}
-          <div className="flex gap-3 overflow-x-auto pb-5 mb-10">
-            {categories.map((category) => (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className={`shrink-0 px-5 py-3 text-xs transition ${
-                  activeCategory === category
-                    ? "bg-[#14243A] text-white"
-                    : "border border-[#14243A]/15 text-gray-500 hover:border-[#C5A46D] hover:text-[#14243A]"
-                }`}
-              >
-                {category}
-              </button>
-            ))}
-          </div>
-
-          {/* ARTICLE GRID */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-14">
-            {filteredArticles.map((article) => (
-              <Link
-                to={`/blog/${article.id}`}
-                key={article.id}
-                className="group"
-              >
-                <div className="aspect-[4/3] overflow-hidden bg-[#EAE8E1]">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-700"
+            <form onSubmit={handleSubmit} className="pt-8 space-y-8">
+              <div className="grid sm:grid-cols-2 gap-8">
+                <div>
+                  <label className="text-xs font-semibold">Full name *</label>
+                  <input
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    required
+                    placeholder="Enter your name"
+                    className={inputStyle}
                   />
                 </div>
 
-                <div className="pt-6">
-                  <div className="flex justify-between items-center gap-3">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#A88755]">
-                      {article.category}
-                    </span>
-                    <span className="text-xs text-gray-400">
-                      {article.date}
-                    </span>
-                  </div>
-
-                  <h3 className="font-serif text-2xl md:text-3xl leading-tight mt-5 group-hover:text-[#A88755] transition">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-500 leading-relaxed mt-4">
-                    {article.excerpt}
-                  </p>
-
-                  <div className="flex items-center justify-between border-t border-[#14243A]/15 mt-6 pt-5">
-                    <span className="flex items-center gap-2 text-xs text-gray-500">
-                      <FiClock />
-                      {article.readTime}
-                    </span>
-
-                    <span className="flex items-center gap-2 text-xs uppercase tracking-wider group-hover:text-[#A88755] transition">
-                      Read article <FiArrowUpRight />
-                    </span>
-                  </div>
+                <div>
+                  <label className="text-xs font-semibold">
+                    Email address *
+                  </label>
+                  <input
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="Enter your email"
+                    className={inputStyle}
+                  />
                 </div>
-              </Link>
-            ))}
-          </div>
+              </div>
 
-          {filteredArticles.length === 0 && (
-            <div className="text-center py-20">
-              <h3 className="font-serif text-3xl">No articles found.</h3>
-              <p className="text-gray-500 mt-3">
-                Try another search or category.
+              <div>
+                <label className="text-xs font-semibold">
+                  Company / Organisation
+                </label>
+                <input
+                  name="company"
+                  value={form.company}
+                  onChange={handleChange}
+                  placeholder="Your organisation"
+                  className={inputStyle}
+                />
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-8">
+                <div>
+                  <label className="text-xs font-semibold">
+                    Area of interest *
+                  </label>
+
+                  <select
+                    name="service"
+                    value={form.service}
+                    onChange={handleChange}
+                    required
+                    className={inputStyle}
+                  >
+                    <option value="">Select a service</option>
+                    {services.map((service) => (
+                      <option key={service} value={service}>
+                        {service}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold">
+                    Estimated budget
+                  </label>
+
+                  <select
+                    name="budget"
+                    value={form.budget}
+                    onChange={handleChange}
+                    className={inputStyle}
+                  >
+                    <option value="">Select budget</option>
+                    <option>Below ₦200,000</option>
+                    <option>₦200,000 – ₦500,000</option>
+                    <option>₦500,000 – ₦1,000,000</option>
+                    <option>₦1,000,000 – ₦3,000,000</option>
+                    <option>Above ₦3,000,000</option>
+                    <option>Not yet determined</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="text-xs font-semibold">
+                  Project overview *
+                </label>
+
+                <textarea
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  rows={5}
+                  placeholder="Describe your requirements, objectives or questions..."
+                  className={`${inputStyle} resize-none`}
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-2">
+                <p className="text-xs text-gray-400 max-w-xs leading-5">
+                  Your information will be used to respond to your enquiry.
+                </p>
+
+                <button
+                  type="submit"
+                  className="bg-[#07182B] text-white px-8 py-4 flex items-center justify-center gap-8 text-sm font-semibold hover:bg-[#153B63] transition-colors group"
+                >
+                  Send enquiry
+                  <FiArrowUpRight
+                    size={18}
+                    className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                  />
+                </button>
+              </div>
+
+              {status && <p className="text-xs text-green-700">{status}</p>}
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* CORPORATE FOOTER STRIP */}
+      <section className="bg-[#F3F5F7] border-t border-gray-200">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-12">
+          <div className="grid md:grid-cols-[1fr_auto] gap-8 items-center">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] uppercase text-[#A88750] mb-3">
+                INTROGLOBAL
               </p>
-              <button
-                onClick={() => {
-                  setSearch("");
-                  setActiveCategory("All");
-                }}
-                className="mt-6 text-sm border-b border-[#C5A46D] pb-2"
-              >
-                Clear filters
-              </button>
+
+              <h3 className="text-xl md:text-2xl font-semibold tracking-tight">
+                Introducing your brand to a world of opportunities.
+              </h3>
             </div>
-          )}
-        </div>
-      </section>
 
-      {/* NEWSLETTER CTA */}
-      <section className="bg-[#14243A] text-white px-6 md:px-12 lg:px-20 py-24">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center">
-          <div>
-            <span className="text-xs uppercase tracking-[0.3em] text-[#C5A46D]">
-              Stay Curious
-            </span>
-
-            <h2 className="font-serif text-4xl md:text-6xl mt-5 leading-tight">
-              Good ideas deserve to be shared.
-            </h2>
-          </div>
-
-          <div>
-            <p className="text-gray-400 leading-relaxed mb-8 max-w-md">
-              Explore ideas and perspectives on the changing world of business,
-              design and technology.
-            </p>
-
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-4 border border-[#C5A46D] px-7 py-4 text-sm hover:bg-[#C5A46D] hover:text-[#14243A] transition"
+            <a
+              href="mailto:hello@introglobal.com"
+              className="inline-flex items-center gap-3 text-sm font-semibold hover:text-[#A88750] transition-colors"
             >
-              Connect with us <FiArrowRight />
-            </Link>
+              Contact our team
+              <FiArrowUpRight size={18} />
+            </a>
+          </div>
+
+          <div className="mt-10 pt-6 border-t border-gray-200 flex flex-col sm:flex-row justify-between gap-4 text-xs text-gray-400">
+            <span>
+              © {new Date().getFullYear()} INTROGLOBAL. All rights reserved.
+            </span>
+            <span>Digital Technologies & Media</span>
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

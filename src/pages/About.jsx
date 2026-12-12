@@ -4,44 +4,35 @@ import { FiArrowUpRight } from "react-icons/fi";
 
 const slides = [
   {
-    label: "Who We Are",
-    title: "We are",
-    highlight: "IntroWorld.",
+    label: "Our Mission",
+    title: "Making digital",
+    highlight: "opportunities accessible.",
     description:
-      "A digital solutions company driven by creativity, technology and new possibilities.",
+      "To make professional digital solutions, brand visibility and online marketing accessible to businesses and individuals of different sizes.",
     image:
       "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=2200&q=90",
   },
   {
-    label: "Our Mission",
-    title: "Turning ideas",
-    highlight: "into impact.",
+    label: "Our Vision",
+    title: "Connecting brands",
+    highlight: "to global opportunities.",
     description:
-      "We help businesses build their digital presence, connect with people and move forward.",
+      "To become a trusted digital technologies and media company connecting businesses with customers and opportunities in Nigeria and around the world.",
     image:
       "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2200&q=90",
   },
   {
-    label: "Our Vision",
-    title: "A world of",
-    highlight: "possibilities.",
+    label: "Our Core Values",
+    title: "Driven by purpose.",
+    highlight: "Defined by creativity.",
     description:
-      "We believe creativity and technology can open new opportunities for every business.",
-    image:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90",
-  },
-  {
-    label: "What Drives Us",
-    title: "Creative minds.",
-    highlight: "Digital thinking.",
-    description:
-      "Purposeful ideas, thoughtful design and technology that makes a difference.",
+      "Creativity, reliability, affordability, customer focus, transparency and continuous improvement guide everything we do.",
     image:
       "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2200&q=90",
   },
 ];
 
-const About = () => {
+const MissionVision = () => {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -83,20 +74,22 @@ const About = () => {
           <div className="max-w-4xl" key={active}>
             <div className="flex items-center gap-4 mb-8 about-content">
               <span className="w-12 h-px bg-[#C5A46D]" />
+
               <p className="text-[#D2B47C] text-[10px] uppercase tracking-[0.35em]">
                 {slides[active].label}
               </p>
             </div>
 
-            <h1 className="font-serif text-[clamp(3.8rem,9vw,8rem)] leading-[0.95] tracking-tight about-title">
+            <h1 className="font-serif text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.98] tracking-tight about-title">
               {slides[active].title}
               <br />
+
               <span className="italic text-[#D2B47C]">
                 {slides[active].highlight}
               </span>
             </h1>
 
-            <p className="text-white/65 text-sm md:text-base leading-8 max-w-xl mt-9 about-description">
+            <p className="text-white/70 text-sm md:text-base leading-8 max-w-xl mt-9 about-description">
               {slides[active].description}
             </p>
 
@@ -105,7 +98,7 @@ const About = () => {
                 to="/services"
                 className="inline-flex items-center gap-8 bg-[#C5A46D] text-[#101E30] px-7 py-5 text-[10px] uppercase tracking-[0.2em] font-bold hover:bg-white transition-colors"
               >
-                Explore What We Do
+                Explore Our Services
                 <FiArrowUpRight size={18} />
               </Link>
 
@@ -127,10 +120,16 @@ const About = () => {
 
             <div className="flex gap-2">
               {slides.map((slide, index) => (
-                <div
+                <button
                   key={slide.label}
+                  type="button"
+                  onClick={() => setActive(index)}
+                  aria-label={`Show ${slide.label}`}
+                  aria-current={active === index ? "true" : undefined}
                   className={`h-[2px] transition-all duration-700 ${
-                    active === index ? "w-12 bg-[#D2B47C]" : "w-6 bg-white/30"
+                    active === index
+                      ? "w-12 bg-[#D2B47C]"
+                      : "w-6 bg-white/30 hover:bg-white/70"
                   }`}
                 />
               ))}
@@ -140,9 +139,10 @@ const About = () => {
           </div>
         </div>
 
+        {/* SIDE BRANDING */}
         <div className="absolute right-8 top-1/2 -translate-y-1/2 hidden xl:block">
           <p className="text-white/30 text-[9px] uppercase tracking-[0.4em] [writing-mode:vertical-rl]">
-            IntroWorld — Digital Possibilities
+            INTROGLOBAL — Digital Technologies & Media
           </p>
         </div>
       </section>
@@ -150,4 +150,4 @@ const About = () => {
   );
 };
 
-export default About;
+export default MissionVision;

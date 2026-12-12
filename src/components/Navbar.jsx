@@ -66,21 +66,16 @@ const Navbar = () => {
         {/* MAIN NAVIGATION */}
         <div className="max-w-[1600px] mx-auto px-6 lg:px-8 xl:px-16">
           <div className="h-[88px] flex items-center justify-between">
-            {/* BRAND */}
-            <Link to="/" className="flex items-center gap-3 relative z-[110]">
-              <div className="w-11 h-11 border border-[#C5A46D] flex items-center justify-center">
-                <span className="font-serif text-3xl text-[#C5A46D]">I</span>
-              </div>
-
-              <div>
-                <h1 className="font-serif text-[22px] md:text-[25px] tracking-[0.12em] text-white leading-none">
-                  INTRO<span className="text-[#C5A46D]">WORLD</span>
-                </h1>
-
-                <p className="text-[8px] md:text-[9px] text-white/50 tracking-[0.3em] uppercase mt-2">
-                  Global Business Solutions
-                </p>
-              </div>
+            {/* BRAND LOGO */}
+            <Link
+              to="/"
+              className="flex items-center relative z-[110] shrink-0"
+            >
+              <img
+                src="/images/im.png"
+                alt="IntroGlobal Digital Technologies and Media"
+                className="h-[58px] sm:h-[66px] w-auto max-w-[72vw] object-contain"
+              />
             </Link>
 
             {/* DESKTOP NAVIGATION */}
